@@ -1,13 +1,10 @@
-// src/components/PopupMessage.tsx
-
-
 "use client";
 
 import { useEffect, useState } from "react";
 
 export default function PopupMessage({
   message,
-  type = "success", // or "error"
+  type = "success",
   show,
   onClose,
 }: {
@@ -16,17 +13,23 @@ export default function PopupMessage({
   show: boolean;
   onClose: () => void;
 }) {
-  const [visible, setVisible] = useState(show);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    if (show) {
-      setVisible(true);
-      const timer = setTimeout(() => {
-        setVisible(false);
-        onClose();
-      }, 3000);
-      return () => clearTimeout(timer);
-    }
+    if (!show) return;
+
+    const hideTimer = setTimeout(() => {
+      setVisible(false);
+    }, 2500);
+
+    const closeTimer = setTimeout(() => {
+      onClose();
+    }, 3000);
+
+    return () => {
+      clearTimeout(hideTimer);
+      clearTimeout(closeTimer);
+    };
   }, [show, onClose]);
 
   return (

@@ -1,27 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-
 export default function FacebookShareButton() {
-  const [shareUrl, setShareUrl] = useState("");
+  const handleShare = () => {
+    const shareUrl = window.location.href;
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setShareUrl(window.location.href);
-    }
-  }, []);
+    window.open(
+      `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
 
   return (
-    shareUrl && (
-      <Link
-        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
-        target="_blank"
-      >
-        <div className="icn cursor-pointer">
-          <i className="bi bi-facebook"></i>
-        </div>
-      </Link>
-    )
+    <button
+      type="button"
+      onClick={handleShare}
+      className="icn cursor-pointer"
+      aria-label="Share on Facebook"
+    >
+      <i className="bi bi-facebook"></i>
+    </button>
   );
 }

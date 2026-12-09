@@ -1,36 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-
 export default function XShareButton({
   text = "Check this out!",
 }: {
-  text: string;
+  text?: string;
 }) {
-  const [url, setUrl] = useState("");
+  const handleShare = () => {
+    const url = window.location.href;
+    const tweetText = `${text} ${url}`;
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setUrl(window.location.href);
-    }
-  }, []);
-
-  const tweetText = `${text} ${url}`;
+    window.open(
+      `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
 
   return (
-    url && (
-      <Link
-        href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
-          tweetText
-        )}`}
-        target="_blank"
-      >
-        <div className="icn cursor-pointer">
-          <i className="bi bi-twitter-x"></i>{" "}
-          {/* Use bi-twitter-x or bi-twitter */}
-        </div>
-      </Link>
-    )
+    <button
+      type="button"
+      onClick={handleShare}
+      className="icn cursor-pointer"
+      aria-label="Share on X"
+    >
+      <i className="bi bi-twitter-x"></i>
+    </button>
   );
 }

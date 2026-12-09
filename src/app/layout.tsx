@@ -9,7 +9,6 @@ import { SiteDataProvider } from "@/context/SiteDataProvider";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 import { getAllCategorys, getAllProducts, getContactDetails, getSocialMedia } from "@/lib/api";
 import { Category, ContactDetails, Product } from "@/types";

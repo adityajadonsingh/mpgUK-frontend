@@ -1,7 +1,7 @@
 "use client";
 
 import { Blog } from "@/types";
-import { useEffect, useState } from "react";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import Link from "next/link";
 import Image from "next/image";
 export default function BlogsGrid({
@@ -15,11 +15,7 @@ export default function BlogsGrid({
   totalPages: number;
   isCategoryBlog: boolean | string;
 }) {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 640);
-  }, []);
+  const isMobile = useIsMobile();
 
   const showPagination = totalPages > 1;
   return (
@@ -35,7 +31,7 @@ export default function BlogsGrid({
                   year: "numeric",
                   month: "long",
                   day: "numeric",
-                }
+                },
               );
               return (
                 <div
@@ -115,7 +111,7 @@ export default function BlogsGrid({
                         (value, index, self) =>
                           value > 0 &&
                           value <= totalPages &&
-                          self.indexOf(value) === index
+                          self.indexOf(value) === index,
                       )
                       .sort((a, b) => a - b)
                       .map((page, idx, arr) => (

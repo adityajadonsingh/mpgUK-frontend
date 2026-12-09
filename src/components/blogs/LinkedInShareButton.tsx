@@ -1,27 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-
 export default function LinkedInShareButton() {
-  const [url, setUrl] = useState("");
+  const handleShare = () => {
+    const url = window.location.href;
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setUrl(window.location.href);
-    }
-  }, []);
+    window.open(
+      `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
 
   return (
-    url && (
-      <Link
-        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
-        target="_blank"
-      >
-        <div className="icn cursor-pointer">
-          <i className="bi bi-linkedin"></i>
-        </div>
-      </Link>
-    )
+    <button
+      type="button"
+      onClick={handleShare}
+      className="icn cursor-pointer"
+      aria-label="Share on LinkedIn"
+    >
+      <i className="bi bi-linkedin"></i>
+    </button>
   );
 }

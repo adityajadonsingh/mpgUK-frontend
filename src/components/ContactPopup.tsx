@@ -9,7 +9,7 @@ export default function ContactPopup({
   isOpen,
   onClose,
   onSuccessMessage,
-  product
+  product,
 }: {
   isOpen: boolean;
   product: string;
@@ -30,17 +30,21 @@ export default function ContactPopup({
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout>;
     if (isOpen) {
-      setVisible(true);
+      timeout = setTimeout(() => {
+        setVisible(true);
+      }, 0);
     } else {
-      // Delay hide to allow closing animation
-      const timeout = setTimeout(() => setVisible(false), 300);
-      return () => clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        setVisible(false);
+      }, 300);
     }
+    return () => clearTimeout(timeout);
   }, [isOpen]);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -75,7 +79,13 @@ export default function ContactPopup({
 
       setStatus("Message sent successfully!");
       onSuccessMessage("Message sent successfully!");
-      setFormData({ name: "", phone_number: "", email: "", message: "", product_name: product });
+      setFormData({
+        name: "",
+        phone_number: "",
+        email: "",
+        message: "",
+        product_name: product,
+      });
       setCaptchaToken("");
       recaptchaRef.current?.reset();
 
@@ -98,7 +108,7 @@ export default function ContactPopup({
         {
           "opacity-100 pointer-events-auto": isOpen,
           "opacity-0 pointer-events-none": !isOpen,
-        }
+        },
       )}
       onClick={onClose}
     >
@@ -109,7 +119,7 @@ export default function ContactPopup({
           {
             "opacity-100 scale-100 translate-y-0": isOpen,
             "opacity-0 scale-95 -translate-y-4": !isOpen,
-          }
+          },
         )}
       >
         {/* Close Button */}

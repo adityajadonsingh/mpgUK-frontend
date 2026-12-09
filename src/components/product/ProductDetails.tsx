@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Swiper as SwiperType } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Thumbs } from "swiper/modules";
@@ -37,15 +37,10 @@ export default function ProductDetails({
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
-  const [safeDescription, setSafeDescription] = useState("");
   const [activeAccordion, setActiveAccordion] = useState<number | null>(null);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [messageText, setMessageText] = useState("");
   const [showPopup, setShowPopup] = useState(false);
-
-  useEffect(() => {
-    setSafeDescription(description);
-  }, [description]);
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index);
@@ -163,8 +158,8 @@ export default function ProductDetails({
 
               <p
                 className="text-gray-700 prose max-w-none"
-                dangerouslySetInnerHTML={{ __html: safeDescription }}
-              ></p>
+                dangerouslySetInnerHTML={{ __html: description }}
+              />
 
               {/* Attributes Accordion */}
               <div className="mt-4">

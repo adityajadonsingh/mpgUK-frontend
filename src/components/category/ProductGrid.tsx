@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { Product } from "@/types";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 export default function ProductGrid({
   products,
@@ -16,11 +16,7 @@ export default function ProductGrid({
   totalPages: number;
   categorySlug: string | null;
 }) {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 640);
-  }, []);
+  const isMobile = useIsMobile();
 
   const showPagination = totalPages > 1;
   return (
@@ -85,7 +81,7 @@ export default function ProductGrid({
                 (value, index, self) =>
                   value > 0 &&
                   value <= totalPages &&
-                  self.indexOf(value) === index
+                  self.indexOf(value) === index,
               )
               .sort((a, b) => a - b)
               .map((page, idx, arr) => (
@@ -100,8 +96,8 @@ export default function ProductGrid({
                           ? `/product-category/${categorySlug}`
                           : `/product-category/${categorySlug}/page/${page}`
                         : page === 1
-                        ? `/products`
-                        : `/products/page/${page}`
+                          ? `/products`
+                          : `/products/page/${page}`
                     }
                     className={`px-4 py-2 rounded font-semibold ${
                       currentPage === page
