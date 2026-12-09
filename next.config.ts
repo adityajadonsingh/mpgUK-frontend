@@ -8,14 +8,18 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**.mpgstone.(com|co.uk)",
+        hostname: "mpgstone.com",
+      },
+      {
+        protocol: "https",
+        hostname: "**.mpgstone.co.uk",
       },
     ],
     formats: ["image/avif", "image/webp"], // modern formats
     deviceSizes: [320, 480, 768, 1024, 1200, 1600], // responsive breakpoints
     minimumCacheTTL: 60, // caching
   },
-   experimental: {
+  experimental: {
     optimizeCss: true,
     optimizePackageImports: ["swiper"],
   },
@@ -28,12 +32,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-   async headers() {
+  async headers() {
     return [
       {
         source: "/:all*(svg|jpg|jpeg|png|gif|ico|webp|avif|ts|css|woff2?)",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
         ],
       },
     ];
