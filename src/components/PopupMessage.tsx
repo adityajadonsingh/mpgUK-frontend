@@ -13,7 +13,7 @@ export default function PopupMessage({
   show: boolean;
   onClose: () => void;
 }) {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (!show) return;
